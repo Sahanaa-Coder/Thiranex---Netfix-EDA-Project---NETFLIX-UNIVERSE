@@ -1,0 +1,64 @@
+{
+  "project": {
+    "title": "Netflix Universe",
+    "subtitle": "From data to cinematic exploration",
+    "description": "A living entertainment universe with animated mascots, gaming mechanics, and deep Netflix analytics.",
+    "version": "1.0.0"
+  },
+  "zones": [
+    {
+      "id": "netflix_city",
+      "title": "Netflix City",
+      "subtitle": "The corporate HQ of streaming intelligence.",
+      "icon": "🕵️",
+      "mascot": "Detective",
+      "insight": "Every filter reveals a new hidden title within the headquarters of Netflix history."
+    },
+    {
+      "id": "genre_kingdom",
+      "title": "Genre Kingdom",
+      "subtitle": "Animated worlds of dragons, capes, and mystery.",
+      "icon": "🧙",
+      "mascot": "Wizard",
+      "insight": "Fantasy content exploded after 2016 and now rules the kingdom with magic visuals."
+    },
+    {
+      "id": "global_planet",
+      "title": "Global Content Planet",
+      "subtitle": "A living map of Netflix's world discoveries.",
+      "icon": "🧑‍🚀",
+      "mascot": "Explorer",
+      "insight": "The most dominant countries light up like constellations on the content planet."
+    },
+    {
+      "id": "timeline_tunnel",
+      "title": "Timeline Tunnel",
+      "subtitle": "Travel through Netflix's era-defining years.",
+      "icon": "🚀",
+      "mascot": "Sci-fi Robot",
+      "insight": "The archive tunnel reveals burst years and content waves as energy streaks."
+    },
+    {
+      "id": "recommendation_galaxy",
+      "title": "Recommendation Galaxy",
+      "subtitle": "A spin wheel of hidden gems and discovery missions.",
+      "icon": "🪐",
+      "mascot": "Action Hero",
+      "insight": "Spin into surprise discoveries and unlock secret recommendations."
+    }
+  ],
+  "achievements": [
+    { "title": "New Explorer", "detail": "First portal quest unlocked." },
+    { "title": "Genre Master", "detail": "Explored 5 different genres." },
+    { "title": "Global Navigator", "detail": "Visited top country analytics." },
+    { "title": "Time Traveler", "detail": "Scanned the timeline tunnel." },
+    { "title": "Hidden Token", "detail": "Discovered a secret gem." }
+  ],
+  "hiddenTokens": [
+    "Vintage thriller code",
+    "Secret sci-fi signal",
+    "Mystery director cameo",
+    "Lost comedy sketch",
+    "Legendary series artifact"
+  ]
+}

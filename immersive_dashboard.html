@@ -1,0 +1,118 @@
+<div class="portal-shell">
+  <div class="cinematic-hero">
+    <div class="hero-copy">
+      <h1>Welcome to Netflix Universe HQ</h1>
+      <p>Step into a living entertainment command center where analytics become cinematic stories. Your explorer level, insights, mascots, and hidden tokens pulse with every interaction.</p>
+      <div class="hero-meta">
+        <div class="hero-badge"><span>🚀</span><strong>Story Mode</strong> engaged</div>
+        <div class="hero-badge"><span>🎯</span><strong>Insight Points</strong> ready</div>
+        <div class="hero-badge"><span>🧭</span><strong>Zones</strong> unlocked</div>
+        <div class="hero-badge"><span>🗝️</span><strong>Easter Eggs</strong> hidden</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="skyline"></div>
+      <div class="hero-character"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+    </div>
+  </div>
+
+  <div class="zone-grid" id="zone-grid"></div>
+
+  <div class="galaxy-panel">
+    <div class="discovery-box">
+      <h2>Recommendation Galaxy</h2>
+      <p>Spin the discovery wheel to reveal a surprise Netflix title, unlock hidden movie tokens, and collect achievement badges while exploring the dataset.</p>
+      <div class="spin-wheel" id="spin-wheel"></div>
+      <button class="spin-button" id="spin-button">Spin for a hidden gem</button>
+      <div class="discovery-result" id="discovery-result">Your discovery awaits in the galaxy sphere.</div>
+      <div class="easter-egg-trigger" id="easter-egg-trigger">✨ Click here for a secret cinema token</div>
+      <div class="easter-egg-panel" id="easter-egg-panel"></div>
+    </div>
+    <div class="achievement-box">
+      <h2>Achievement Board</h2>
+      <p>Track your Netflix Explorer Level, earn badges, and unlock new story quests across the immersive zones.</p>
+      <div class="achievement-grid" id="achievement-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+  const sceneData = /*DATA_PLACEHOLDER*/;
+  const zoneGrid = document.getElementById('zone-grid');
+  const discoveryResult = document.getElementById('discovery-result');
+  const easterEggTrigger = document.getElementById('easter-egg-trigger');
+  const easterEggPanel = document.getElementById('easter-egg-panel');
+  const achievementGrid = document.getElementById('achievement-grid');
+  const spinWheel = document.getElementById('spin-wheel');
+  const spinButton = document.getElementById('spin-button');
+
+  sceneData.zones.forEach((zone, index) => {
+    const zoneCard = document.createElement('div');
+    zoneCard.className = 'zone-card';
+    zoneCard.innerHTML = `
+      <div class="zone-icon">${zone.icon}</div>
+      <h3 class="zone-title">${zone.title}</h3>
+      <p class="zone-subtitle">${zone.subtitle}</p>
+      <div class="speech-bubble">${zone.insight}</div>
+    `;
+    zoneCard.addEventListener('mouseenter', () => {
+      discoveryResult.textContent = zone.mascot + ' says: ' + zone.insight;
+      gsap.to(zoneCard, { scale: 1.02, duration: 0.25 });
+    });
+    zoneCard.addEventListener('mouseleave', () => {
+      gsap.to(zoneCard, { scale: 1, duration: 0.25 });
+      discoveryResult.textContent = 'Your discovery awaits in the galaxy sphere.';
+    });
+    zoneGrid.appendChild(zoneCard);
+  });
+
+  sceneData.achievements.forEach((achievement) => {
+    const chip = document.createElement('div');
+    chip.className = 'achievement-chip';
+    chip.innerHTML = `<span class="badge">★</span><div><strong>${achievement.title}</strong><div>${achievement.detail}</div></div>`;
+    achievementGrid.appendChild(chip);
+  });
+
+  const colors = ['#ff4949', '#f36d70', '#ff9a9a', '#d31f1f', '#ff2d2d', '#c11818'];
+  const segmentCount = sceneData.recommendations.length;
+  sceneData.recommendations.forEach((rec, idx) => {
+    const segment = document.createElement('div');
+    segment.className = 'wheel-segment';
+    segment.style.background = colors[idx % colors.length];
+    segment.style.transform = `rotate(${(360 / segmentCount) * idx}deg)`;
+    spinWheel.appendChild(segment);
+  });
+
+  let currentRotation = 0;
+  spinButton.addEventListener('click', () => {
+    const prizeIndex = Math.floor(Math.random() * sceneData.recommendations.length);
+    const segmentRotation = 360 * 6 + prizeIndex * (360 / segmentCount) + 18;
+    currentRotation += segmentRotation;
+    gsap.to(spinWheel, { rotation: currentRotation, duration: 4, ease: 'power4.out' });
+    setTimeout(() => {
+      const prize = sceneData.recommendations[prizeIndex];
+      discoveryResult.innerHTML = `<strong>${prize.title}</strong> — ${prize.hint}`;
+    }, 4200);
+  });
+
+  easterEggTrigger.addEventListener('click', () => {
+    const token = sceneData.hiddenTokens[Math.floor(Math.random() * sceneData.hiddenTokens.length)];
+    easterEggPanel.classList.toggle('active');
+    easterEggPanel.textContent = `Secret cinema token unlocked: ${token}`;
+    gsap.fromTo(easterEggPanel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 });
+  });
+
+  gsap.from('.zone-card', {
+    opacity: 0,
+    y: 28,
+    stagger: 0.1,
+    duration: 0.8,
+    ease: 'power3.out'
+  });
+</script>

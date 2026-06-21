@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>/* ================================
+   NETFLIX UNIVERSE - SAFE DARK UI
+   FIXED + STABLE + HIGH CONTRAST
+================================ */
+
+:root {
+  --accent: #ff2d55;
+  --accent-2: #8b5cf6;
+
+  --bg: #0b0b0f;
+  --panel: #141414;
+  --panel-soft: rgba(20, 20, 20, 0.92);
+
+  --text: #e5e5e5;
+  --text-muted: #b8b8b8;
+  --grid: #2a2a2a;
+
+  color-scheme: dark;
+}
+
+/* FORCE READABLE TEXT */
+* {
+  color: var(--text) !important;
+}
+
+svg text, .plotly .legendtext, .plotly .annotation, .plotly .ticktext {
+  fill: var(--text) !important;
+  color: var(--text) !important;
+}
+
+body, .stApp, .portal-shell, .chart-card, .kpi-card, .rec-card, .insight-card {
+  background: var(--bg) !important;
+}
+
+/* GLOBAL RESET */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* FORCE TEXT VISIBILITY (IMPORTANT FIX) */
+body, p, h1, h2, h3, h4, h5, span, div {
+  color: var(--text);
+}
+
+/* APP BACKGROUND */
+body {
+  background:
+    radial-gradient(circle at top, rgba(139,92,246,0.08), transparent 25%),
+    linear-gradient(180deg, #07070b 0%, #0b0b0f 50%, #0a0a0f 100%);
+}
+
+/* MAIN CONTAINER */
+.portal-shell {
+  position: relative;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+
+/* FIXED PSEUDO ELEMENT (YOUR BUG WAS HERE) */
+.portal-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(139,92,246,0.10), transparent 20%),
+    radial-gradient(circle at 90% 40%, rgba(255,255,255,0.04), transparent 25%);
+  pointer-events: none;
+}
+
+/* HERO SECTION */
+.cinematic-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+}
+
+.hero-copy {
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  color: #ffffff;
+}
+
+.hero-copy p {
+  margin-top: 16px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* HERO VISUAL */
+.hero-visual {
+  position: relative;
+  min-height: 420px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(139,92,246,0.15), #0b0b0f);
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+/* FIXED SYNTAX ERROR HERE (YOU HAD BROKEN CSS) */
+.hero-character {
+  position: absolute;
+  bottom: 8%;
+  left: 14%;
+  width: 46%;
+  height: 60%;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.10), transparent 40%);
+}
+
+/* FLOATING ANIMATION TOKENS */
+.floating-token {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 20px rgba(139,92,246,0.25);
+  animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-18px); opacity: 0.7; }
+}
+
+/* GRID */
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.zone-card {
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: 0.25s ease;
+}
+
+.zone-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+/* TEXT INSIDE CARDS (CRITICAL FIX) */
+.zone-card * {
+  color: var(--text);
+}
+
+.zone-subtitle {
+  color: var(--text-muted);
+}
+
+/* BUTTONS */
+.spin-button {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .cinematic-hero {
+    grid-template-columns: 1fr;
+  }
+}</style>
+</head>
+<body><div class="portal-shell">
+  <div class="cinematic-hero">
+    <div class="hero-copy">
+      <h1>Welcome to Netflix Universe HQ</h1>
+      <p>Step into a living entertainment command center where analytics become cinematic stories. Your explorer level, insights, mascots, and hidden tokens pulse with every interaction.</p>
+      <div class="hero-meta">
+        <div class="hero-badge"><span>🚀</span><strong>Story Mode</strong> engaged</div>
+        <div class="hero-badge"><span>🎯</span><strong>Insight Points</strong> ready</div>
+        <div class="hero-badge"><span>🧭</span><strong>Zones</strong> unlocked</div>
+        <div class="hero-badge"><span>🗝️</span><strong>Easter Eggs</strong> hidden</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="skyline"></div>
+      <div class="hero-character"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+      <div class="floating-token"></div>
+    </div>
+  </div>
+
+  <div class="zone-grid" id="zone-grid"></div>
+
+  <div class="galaxy-panel">
+    <div class="discovery-box">
+      <h2>Recommendation Galaxy</h2>
+      <p>Spin the discovery wheel to reveal a surprise Netflix title, unlock hidden movie tokens, and collect achievement badges while exploring the dataset.</p>
+      <div class="spin-wheel" id="spin-wheel"></div>
+      <button class="spin-button" id="spin-button">Spin for a hidden gem</button>
+      <div class="discovery-result" id="discovery-result">Your discovery awaits in the galaxy sphere.</div>
+      <div class="easter-egg-trigger" id="easter-egg-trigger">✨ Click here for a secret cinema token</div>
+      <div class="easter-egg-panel" id="easter-egg-panel"></div>
+    </div>
+    <div class="achievement-box">
+      <h2>Achievement Board</h2>
+      <p>Track your Netflix Explorer Level, earn badges, and unlock new story quests across the immersive zones.</p>
+      <div class="achievement-grid" id="achievement-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+  const sceneData = {"project": {"title": "Netflix Universe", "subtitle": "From data to cinematic exploration", "description": "A living entertainment universe with animated mascots, gaming mechanics, and deep Netflix analytics.", "version": "1.0.0"}, "zones": [{"id": "netflix_city", "title": "Netflix City", "subtitle": "The corporate HQ of streaming intelligence.", "icon": "\ud83d\udd75\ufe0f", "mascot": "Detective", "insight": "Every filter reveals a new hidden title within the headquarters of Netflix history."}, {"id": "genre_kingdom", "title": "Genre Kingdom", "subtitle": "Animated worlds of dragons, capes, and mystery.", "icon": "\ud83e\uddd9", "mascot": "Wizard", "insight": "Fantasy content exploded after 2016 and now rules the kingdom with magic visuals."}, {"id": "global_planet", "title": "Global Content Planet", "subtitle": "A living map of Netflix's world discoveries.", "icon": "\ud83e\uddd1\u200d\ud83d\ude80", "mascot": "Explorer", "insight": "The most dominant countries light up like constellations on the content planet."}, {"id": "timeline_tunnel", "title": "Timeline Tunnel", "subtitle": "Travel through Netflix's era-defining years.", "icon": "\ud83d\ude80", "mascot": "Sci-fi Robot", "insight": "The archive tunnel reveals burst years and content waves as energy streaks."}, {"id": "recommendation_galaxy", "title": "Recommendation Galaxy", "subtitle": "A spin wheel of hidden gems and discovery missions.", "icon": "\ud83e\ude90", "mascot": "Action Hero", "insight": "Spin into surprise discoveries and unlock secret recommendations."}], "achievements": [{"title": "New Explorer", "detail": "First portal quest unlocked."}, {"title": "Genre Master", "detail": "Explored 5 different genres."}, {"title": "Global Navigator", "detail": "Visited top country analytics."}, {"title": "Time Traveler", "detail": "Scanned the timeline tunnel."}, {"title": "Hidden Token", "detail": "Discovered a secret gem."}], "hiddenTokens": ["Vintage thriller code", "Secret sci-fi signal", "Mystery director cameo", "Lost comedy sketch", "Legendary series artifact"], "recommendations": [{"title": "Cosmic Heist", "hint": "A genre mashup with thriller momentum."}, {"title": "Wizardry Nights", "hint": "Fantasy adventure with glowing kingdoms."}, {"title": "Space Patrol", "hint": "Explorer missions across the global content planet."}, {"title": "City Noir Case", "hint": "Detective drama in Netflix City."}, {"title": "Battleverse", "hint": "Action hero faceoff between Movie and TV."}, {"title": "Laugh Track Legends", "hint": "Comedy mascot unlocks quirky discoveries."}]};
+  const zoneGrid = document.getElementById('zone-grid');
+  const discoveryResult = document.getElementById('discovery-result');
+  const easterEggTrigger = document.getElementById('easter-egg-trigger');
+  const easterEggPanel = document.getElementById('easter-egg-panel');
+  const achievementGrid = document.getElementById('achievement-grid');
+  const spinWheel = document.getElementById('spin-wheel');
+  const spinButton = document.getElementById('spin-button');
+
+  sceneData.zones.forEach((zone, index) => {
+    const zoneCard = document.createElement('div');
+    zoneCard.className = 'zone-card';
+    zoneCard.innerHTML = `
+      <div class="zone-icon">${zone.icon}</div>
+      <h3 class="zone-title">${zone.title}</h3>
+      <p class="zone-subtitle">${zone.subtitle}</p>
+      <div class="speech-bubble">${zone.insight}</div>
+    `;
+    zoneCard.addEventListener('mouseenter', () => {
+      discoveryResult.textContent = zone.mascot + ' says: ' + zone.insight;
+      gsap.to(zoneCard, { scale: 1.02, duration: 0.25 });
+    });
+    zoneCard.addEventListener('mouseleave', () => {
+      gsap.to(zoneCard, { scale: 1, duration: 0.25 });
+      discoveryResult.textContent = 'Your discovery awaits in the galaxy sphere.';
+    });
+    zoneGrid.appendChild(zoneCard);
+  });
+
+  sceneData.achievements.forEach((achievement) => {
+    const chip = document.createElement('div');
+    chip.className = 'achievement-chip';
+    chip.innerHTML = `<span class="badge">★</span><div><strong>${achievement.title}</strong><div>${achievement.detail}</div></div>`;
+    achievementGrid.appendChild(chip);
+  });
+
+  const colors = ['#ff4949', '#f36d70', '#ff9a9a', '#d31f1f', '#ff2d2d', '#c11818'];
+  const segmentCount = sceneData.recommendations.length;
+  sceneData.recommendations.forEach((rec, idx) => {
+    const segment = document.createElement('div');
+    segment.className = 'wheel-segment';
+    segment.style.background = colors[idx % colors.length];
+    segment.style.transform = `rotate(${(360 / segmentCount) * idx}deg)`;
+    spinWheel.appendChild(segment);
+  });
+
+  let currentRotation = 0;
+  spinButton.addEventListener('click', () => {
+    const prizeIndex = Math.floor(Math.random() * sceneData.recommendations.length);
+    const segmentRotation = 360 * 6 + prizeIndex * (360 / segmentCount) + 18;
+    currentRotation += segmentRotation;
+    gsap.to(spinWheel, { rotation: currentRotation, duration: 4, ease: 'power4.out' });
+    setTimeout(() => {
+      const prize = sceneData.recommendations[prizeIndex];
+      discoveryResult.innerHTML = `<strong>${prize.title}</strong> — ${prize.hint}`;
+    }, 4200);
+  });
+
+  easterEggTrigger.addEventListener('click', () => {
+    const token = sceneData.hiddenTokens[Math.floor(Math.random() * sceneData.hiddenTokens.length)];
+    easterEggPanel.classList.toggle('active');
+    easterEggPanel.textContent = `Secret cinema token unlocked: ${token}`;
+    gsap.fromTo(easterEggPanel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 });
+  });
+
+  gsap.from('.zone-card', {
+    opacity: 0,
+    y: 28,
+    stagger: 0.1,
+    duration: 0.8,
+    ease: 'power3.out'
+  });
+</script>
+</body>
+</html>

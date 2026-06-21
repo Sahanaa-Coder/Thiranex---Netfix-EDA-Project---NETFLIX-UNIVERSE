@@ -1,0 +1,18 @@
+{
+  "name": "Netflix Universe",
+  "description": "A cinematic Netflix analytics experience with interactive characters, quests, and discovery zones.",
+  "version": "1.0.0",
+  "author": "Netflix Universe Studio",
+  "license": "MIT",
+  "assets": [
+    "assets/style.css",
+    "assets/scene-config.json"
+  ],
+  "features": [
+    "Immersive cinematic UI",
+    "Animated mascots and story mode",
+    "Recommendation wheel and hidden easter eggs",
+    "Achievement points and genre quests",
+    "Advanced Plotly analytics with zones"
+  ]
+}

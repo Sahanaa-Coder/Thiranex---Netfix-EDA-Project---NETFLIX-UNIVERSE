@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Galaxy HUD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Share+Tech+Mono&display=swap');
+    
+    :root {
+      --bg-space: #060912;
+      --accent-red: #E50914;
+      --accent-cyan: #06B6D4;
+      --accent-purple: #7C3AED;
+      --accent-green: #10B981;
+      --text-white: #F8FAFC;
+      --text-muted: #CBD5E1;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--bg-space);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+
+    /* Cyber grid overlay */
+    .grid-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HUD layout */
+    .hud-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      width: 100%;
+      max-width: 1200px;
+      height: 600px;
+      background: rgba(11, 16, 32, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.08);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Left pane - Orbit visualizer */
+    .galaxy-pane {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid rgba(6, 182, 212, 0.15);
+      overflow: hidden;
+    }
+
+    /* Right pane - Terminal telemetry */
+    .telemetry-pane {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(6, 9, 18, 0.8);
+      font-family: 'Share Tech Mono', monospace;
+      box-sizing: border-box;
+    }
+
+    /* SVG galaxy styling */
+    svg.galaxy-view {
+      width: 550px;
+      height: 550px;
+    }
+
+    .orbit-path {
+      fill: none;
+      stroke: rgba(6, 182, 212, 0.12);
+      stroke-dasharray: 4 6;
+      stroke-width: 1.5;
+    }
+
+    .orbit-group {
+      transform-origin: 275px 275px;
+      animation: rotate-orbit linear infinite;
+    }
+
+    @keyframes rotate-orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Central core styling */
+    .core-glow {
+      fill: var(--accent-red);
+      filter: drop-shadow(0 0 25px rgba(229, 9, 20, 0.7));
+    }
+
+    .core-inner {
+      fill: #ffffff;
+    }
+
+    /* Planet styling */
+    .planet-group {
+      cursor: pointer;
+    }
+    
+    .planet-body {
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+    }
+
+    .planet-group:hover .planet-body {
+      filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.8)) !important;
+      r: 18 !important;
+    }
+
+    .planet-label {
+      font-size: 10px;
+      fill: var(--text-muted);
+      font-family: 'Share Tech Mono', monospace;
+      text-anchor: middle;
+      opacity: 0;
+      transition: opacity 0.3s, fill 0.3s;
+      pointer-events: none;
+    }
+
+    .planet-group:hover .planet-label {
+      opacity: 1;
+      fill: var(--accent-cyan);
+    }
+
+    /* Telemetry styles */
+    .tel-header {
+      border-bottom: 2px solid var(--accent-cyan);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tel-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: 0.05em;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .tel-subtitle {
+      font-size: 0.8rem;
+      color: var(--accent-purple);
+      margin: 4px 0 0;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tel-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .hud-readout-row {
+      background: rgba(6, 182, 212, 0.03);
+      border: 1px solid rgba(6, 182, 212, 0.1);
+      border-radius: 6px;
+      padding: 12px 16px;
+      box-shadow: inset 0 0 8px rgba(6, 182, 212, 0.02);
+    }
+
+    .hud-label {
+      font-size: 0.75rem;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .hud-value {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    .hud-desc-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hud-footer {
+      border-top: 1px solid rgba(6, 182, 212, 0.15);
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sys-badge {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent-green);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    /* Flashing cursor */
+    .cursor-flash {
+      animation: cursor-blink 1s infinite step-end;
+    }
+    @keyframes cursor-blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-overlay"></div>
+
+  <div class="hud-container">
+    <!-- Left Pane (SVG Orbit System) -->
+    <div class="galaxy-pane">
+      <svg class="galaxy-view" viewBox="0 0 550 550">
+        <!-- Definitions for planet gradients -->
+        <defs>
+          <radialGradient id="red-gradient">
+            <stop offset="0%" stop-color="#ff4b5c" />
+            <stop offset="100%" stop-color="#E50914" />
+          </radialGradient>
+          <radialGradient id="purple-gradient">
+            <stop offset="0%" stop-color="#c084fc" />
+            <stop offset="100%" stop-color="#7C3AED" />
+          </radialGradient>
+          <radialGradient id="cyan-gradient">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="100%" stop-color="#06B6D4" />
+          </radialGradient>
+          <radialGradient id="green-gradient">
+            <stop offset="0%" stop-color="#34d399" />
+            <stop offset="100%" stop-color="#10B981" />
+          </radialGradient>
+          <radialGradient id="orange-gradient">
+            <stop offset="0%" stop-color="#fb923c" />
+            <stop offset="100%" stop-color="#ea580c" />
+          </radialGradient>
+          <radialGradient id="yellow-gradient">
+            <stop offset="0%" stop-color="#fde047" />
+            <stop offset="100%" stop-color="#ca8a04" />
+          </radialGradient>
+          <radialGradient id="pink-gradient">
+            <stop offset="0%" stop-color="#f472b6" />
+            <stop offset="100%" stop-color="#db2777" />
+          </radialGradient>
+          <radialGradient id="blue-gradient">
+            <stop offset="0%" stop-color="#60a5fa" />
+            <stop offset="100%" stop-color="#2563eb" />
+          </radialGradient>
+        </defs>
+
+        <!-- Orbit Circles -->
+        <circle class="orbit-path" cx="275" cy="275" r="70" />
+        <circle class="orbit-path" cx="275" cy="275" r="115" />
+        <circle class="orbit-path" cx="275" cy="275" r="160" />
+        <circle class="orbit-path" cx="275" cy="275" r="205" />
+        <circle class="orbit-path" cx="275" cy="275" r="245" />
+
+        <!-- Netflix Core Sun -->
+        <circle class="core-glow" cx="275" cy="275" r="32" />
+        <circle class="core-inner" cx="275" cy="275" r="20" />
+        <text x="275" y="280" font-family="'Inter', sans-serif" font-weight="900" font-size="14" fill="#000" text-anchor="middle">N</text>
+
+        <!-- Galaxy Orbit Groups (JS dynamically places planets inside these) -->
+        <g id="orbits-container"></g>
+      </svg>
+    </div>
+
+    <!-- Right Pane (HUD Readout Terminal) -->
+    <div class="telemetry-pane">
+      <div class="tel-header">
+        <h2 class="tel-title">Sector Telemetry</h2>
+        <div class="tel-subtitle">Dynamic Core Diagnostics</div>
+      </div>
+
+      <div class="tel-body" id="tel-body">
+        <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; text-align:center; color:var(--text-muted); gap: 15px;">
+          <div style="font-size: 2.2rem; filter: drop-shadow(0 0 8px rgba(6,182,212,0.4));">🧭</div>
+          <div style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.05em; max-width: 250px;">
+            [SYS MSG]: Hover over a genre planet to stream tactical data profiles.
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-footer">
+        <div>STATUS: ONLINE <span class="cursor-flash">_</span></div>
+        <div class="sys-badge">GALAXY SCANNER v2.0</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamically injected data
+    const galaxyData = /*GALAXY_DATA_PLACEHOLDER*/;
+    
+    // Gradients corresponding to orbits
+    const gradients = [
+      'url(#red-gradient)', 
+      'url(#cyan-gradient)', 
+      'url(#purple-gradient)', 
+      'url(#green-gradient)', 
+      'url(#orange-gradient)', 
+      'url(#yellow-gradient)', 
+      'url(#pink-gradient)', 
+      'url(#blue-gradient)'
+    ];
+
+    // Orbit radii mapping
+    const orbitRadii = [70, 115, 160, 205, 245];
+
+    // Generate orbiting planets
+    const container = document.getElementById('orbits-container');
+    const telBody = document.getElementById('tel-body');
+
+    if (galaxyData && galaxyData.length) {
+      galaxyData.forEach((data, index) => {
+        // Distribute planets across orbits
+        const orbitIndex = index % orbitRadii.length;
+        const radius = orbitRadii[orbitIndex];
+        
+        // Stagger orbital speeds
+        const duration = 20 + (orbitIndex * 8) + (index * 2);
+        
+        // Initial angle offset
+        const angle = (360 / Math.min(galaxyData.length, 5)) * index + (index * 15);
+        const rad = (angle * Math.PI) / 180;
+        
+        // Calculate coords relative to 275 center
+        const cx = 275 + radius * Math.cos(rad);
+        const cy = 275 + radius * Math.sin(rad);
+
+        // Create orbit group
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('class', 'orbit-group');
+        group.style.animationDuration = `${duration}s`;
+        
+        // Create planet interactive group
+        const planetGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        planetGroup.setAttribute('class', 'planet-group');
+        planetGroup.setAttribute('data-index', index);
+
+        // Planet circle
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('class', 'planet-body');
+        circle.setAttribute('cx', cx);
+        circle.setAttribute('cy', cy);
+        
+        // Calculate dynamic sizes based on dominance pct
+        const baseSize = 8 + (data.pct * 0.4);
+        circle.setAttribute('r', Math.min(Math.max(baseSize, 8), 16));
+        circle.setAttribute('fill', gradients[index % gradients.length]);
+        
+        // Label shadow
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('class', 'planet-label');
+        label.setAttribute('x', cx);
+        label.setAttribute('y', cy - (baseSize + 6));
+        label.textContent = data.genre;
+
+        planetGroup.appendChild(circle);
+        planetGroup.appendChild(label);
+        
+        // Add events
+        planetGroup.addEventListener('mouseenter', () => {
+          // Pause rotation on hover to inspect
+          group.style.animationPlayState = 'paused';
+          updateTelemetry(data, index);
+        });
+
+        planetGroup.addEventListener('mouseleave', () => {
+          // Resume rotation
+          group.style.animationPlayState = 'running';
+        });
+
+        group.appendChild(planetGroup);
+        container.appendChild(group);
+      });
+    }
+
+    // Telemetry updates
+    function updateTelemetry(data, index) {
+      const colors = ['#ff4b5c', '#06B6D4', '#7C3AED', '#10B981', '#ea580c', '#ca8a04', '#db2777', '#2563eb'];
+      const themeColor = colors[index % colors.length];
+
+      telBody.innerHTML = `
+        <div class="hud-readout-row" style="border-left: 3px solid ${themeColor};">
+          <div class="hud-label">Sector Identifier</div>
+          <div class="hud-value" style="color: ${themeColor};">${data.genre}</div>
+        </div>
+
+        <div class="hud-readout-row">
+          <div class="hud-label">Density Registry</div>
+          <div class="hud-value">${data.count.toLocaleString()} Titles Detected</div>
+        </div>
+
+        <div class="hud-readout-row">
+          <div class="hud-label">Dominance Index</div>
+          <div class="hud-value">${data.pct}% of library</div>
+        </div>
+
+        <div class="hud-readout-row" style="background: rgba(124, 58, 237, 0.02); flex: 1;">
+          <div class="hud-label">Sector Briefing</div>
+          <div class="hud-desc-value">${data.insight}</div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
