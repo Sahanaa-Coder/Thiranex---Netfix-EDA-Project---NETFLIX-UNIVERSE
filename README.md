@@ -94,6 +94,8 @@ Netflix EDA Project/
 
 ---
 
-## 📜 License
+## 📜 Author
 
-MIT License – free for personal and educational use.
+SAHANAA MR 
+Thiranex Internship
+
